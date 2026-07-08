@@ -1,57 +1,36 @@
-# ADC
-# ADC Sensor Data Analysis
+## Building with CLion
 
-## Project Description
+1. Open CLion.
+2. Select **Open** and choose the ADC project folder.
+3. Allow CLion to load the `CMakeLists.txt` file.
+4. Select **Build → Build Project**.
+5. Open **Run → Edit Configurations**.
+6. Enter `adc_sensor_log.bin` in the Program arguments field.
+7. Set the working directory to the folder containing the binary dataset.
+8. Click **Run** to execute the program.
 
-This project is a C99 command-line application that reads ADC sensor data from a binary file, validates the file header, processes sensor records, and generates analysis results.
+## Building with GCC
 
-## Features
-
-- Reads ADC sensor records from a binary file
-- Validates the binary file header
-- Uses dynamic memory allocation
-- Converts 12-bit ADC values to voltage
-- Calculates mean voltage for each channel
-- Calculates minimum and maximum voltage
-- Calculates standard deviation
-- Detects overvoltage events
-- Detects undervoltage events
-- Detects sensor fault flags
-- Checks sequence-number integrity
-- Writes analysis results to `results.txt`
-
-## Project Structure
-
-- `main.c` - Controls the main program workflow
-- `adc.c` and `adc.h` - ADC structures and voltage conversion
-- `io.c` and `io.h` - Binary file input and results output
-- `stats.c` and `stats.h` - Statistics, fault detection, and integrity checking
-
-## Build
-
-This project uses C99 and CMake.
+Compile the project using:
 
 ```bash
-cmake -S . -B build
-cmake --build build
+gcc -std=c99 main.c adc.c io.c stats.c -o ADC -lm
 ```
 
-## Run
+Run the program using:
 
-Run the program using the binary filename as a command-line argument:
+```bash
+./ADC adc_sensor_log.bin
+```
+
+On Windows, run:
 
 ```bash
 ADC.exe adc_sensor_log.bin
 ```
 
-The program analyses the data and creates:
+## GitHub Repository
 
-```text
-results.txt
-```
+Repository:
 
-The results file contains per-channel statistics, fault counts, and sequence integrity findings.
-
-## Dataset
-
-The supplied binary dataset is not included in this repository. Place `adc_sensor_log.bin` in the program working directory before running the application.
+https://github.com/PramodhiR/ADC
