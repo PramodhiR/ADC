@@ -13,12 +13,20 @@ struct ChannelStats {
     double maximum;
     double standard_deviation;
 
-
+    int overvoltage_count;
+    int unervoltage_count;
+    int sensor_fault_count;
 };
 
 void calculateStatistics(struct ADCSample *samples,
                          uint32_t record_count,
                          struct ChannelStats *results);
 
+void detectFaults ( struct ADCSample *samples,
+                         uint32_t record_count,
+                         struct ChannelStats *results);
+
+uint32_t checkIntergrity(struct ADCSample *samples,
+                         uint32_t record_count);
 
 #endif

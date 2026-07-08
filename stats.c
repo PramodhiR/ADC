@@ -64,3 +64,48 @@ void calulateStatistics( struct ADCSample *samples,uint32_t record_count,struct 
         }
         }
 }
+void detectFault(struct ADCSample *samples,
+                  uint32_t record_count,
+                  struct ChannelStats *results) {
+    for (int i=0;i<4;i++)
+    {
+        results[i].overvoltage_count=0;
+        results[i].unervoltage_count=0;
+        results[i].sensor_fault_count=0;
+
+    }
+
+    for (uint32_t i=0;i<record_count;i++)
+        {
+       struct ADCSample *current= samples +i;
+
+       if (current->voltage>3.0)
+           results[current->channel_id].overvoltage_count++;
+
+        if (current->voltage>0.3)
+            results[current->channel_id].unervoltage_count++;
+
+        if (current->status_flags &1)
+            results[current->channel_id].sensor_fault_count++;
+
+    }
+}
+uint32_t checkIntegrity(struct ADCSample *samples,
+                        uint32_t record_count) {
+    uint32_t errors =0;
+    for (uint32_t i=1 ;i<record_count; i++) {
+        struct ADCSample *previous = samples +i-i;
+        struct ADCSample *current = samples +i;
+
+        if (current->sequence_number!= previous->sequence_number+1)
+        {
+            errors++;
+        }
+    }
+    return errors;
+    }
+
+
+
+
+
