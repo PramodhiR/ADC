@@ -69,9 +69,11 @@ void writeResults(const char *filename,
         printf("Cannot create results file\n");
         return;
     }
+    
     fprintf(fp, "ADC SENSOR RESULTS\n\n");
     for (int i=0;i<4;i++) {
-        fprintf( fp,"Channel %% \n,i");
+        
+        fprintf( fp,"Channel %d \n",i);
         fprintf(fp, "Mean: %.3f V\n",
                results[i].mean);
 
@@ -80,6 +82,9 @@ void writeResults(const char *filename,
 
         fprintf(fp, "Maximum: %.3f V\n",
                 results[i].maximum);
+
+        fprintf(fp, "Standard deviation: %.3f V\n",
+           results[i].standard_deviation);
 
         fprintf(fp, "Overvoltage: %u\n",
                 results[i].overvoltage_count);

@@ -1,0 +1,39 @@
+ADC SENSOR RESULTS
+
+Channel 0 
+Mean: 1.650 V
+Minimum: 0.438 V
+Maximum: 2.858 V
+Standard deviation: 0.848 V
+Overvoltage: 0
+Undervoltage: 0
+Sensor faults: 0
+
+Channel 1 
+Mean: 1.506 V
+Minimum: 0.489 V
+Maximum: 3.198 V
+Standard deviation: 0.717 V
+Overvoltage: 6
+Undervoltage: 0
+Sensor faults: 0
+
+Channel 2 
+Mean: 1.786 V
+Minimum: 0.105 V
+Maximum: 2.908 V
+Standard deviation: 0.789 V
+Overvoltage: 0
+Undervoltage: 7
+Sensor faults: 0
+
+Channel 3 
+Mean: 1.400 V
+Minimum: 0.485 V
+Maximum: 2.313 V
+Standard deviation: 0.636 V
+Overvoltage: 0
+Undervoltage: 0
+Sensor faults: 7
+
+Integrity errors: 2
