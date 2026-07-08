@@ -1,32 +1,31 @@
-//
-// Created by my pc on 08/07/2026.
-//
 
+#ifndef ADC_PROJECT_STATS_H
+#define ADC_PROJECT_STATS_H
 
-#ifndef STATS_H
-#define STATS_H
 #include <stdint.h>
+#include "adc.h"
 
-struct ChannelStats {
+struct ChannelStats
+{
     double mean;
     double minimum;
     double maximum;
     double standard_deviation;
 
-    int overvoltage_count;
-    int unervoltage_count;
-    int sensor_fault_count;
+    uint32_t overvoltage_count;
+    uint32_t undervoltage_count;
+    uint32_t sensor_fault_count;
 };
 
 void calculateStatistics(struct ADCSample *samples,
                          uint32_t record_count,
                          struct ChannelStats *results);
 
-void detectFaults ( struct ADCSample *samples,
-                         uint32_t record_count,
-                         struct ChannelStats *results);
+void detectFaults(struct ADCSample *samples,
+                  uint32_t record_count,
+                  struct ChannelStats *results);
 
-uint32_t checkIntergrity(struct ADCSample *samples,
-                         uint32_t record_count);
+uint32_t checkIntegrity(struct ADCSample *samples,
+                        uint32_t record_count);
 
 #endif
