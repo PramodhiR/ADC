@@ -7,6 +7,8 @@
 #include "stats.h"
 
 
+uint32_t checkIntegrity(struct ADCSample * samples, uint32_t uint32);
+
 int main(int argc, char *argv[])
 {
     if (argc != 2)
@@ -51,6 +53,12 @@ int main(int argc, char *argv[])
 
     printf("Analysis complete\n");
     printf("Integrity errors: %u\n", errors);
+
+
+    writeResults("results.txt",
+        results,
+        errors);
+
 
 
     free(samples);

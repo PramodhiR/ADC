@@ -61,3 +61,43 @@ int loadBinaryFile(const char *filename,
 
     return 1;
 }
+void writeResults(const char *filename,
+                  struct ChannelStats *results,
+                  uint32_t integrity_errors) {
+    FILE*fp =fopen(filename,"w");
+    if (fp==NULL) {
+        printf("Cannot create results file\n");
+        return;
+    }
+    fprintf(fp, "ADC SENSOR RESULTS\n\n");
+    for (int i=0;i<4;i++) {
+        fprintf( fp,"Channel %% \n,i");
+        fprintf(fp, "Mean: %.3f V\n",
+               results[i].mean);
+
+        fprintf(fp, "Minimum: %.3f V\n",
+                results[i].minimum);
+
+        fprintf(fp, "Maximum: %.3f V\n",
+                results[i].maximum);
+
+        fprintf(fp, "Overvoltage: %u\n",
+                results[i].overvoltage_count);
+
+        fprintf(fp, "Undervoltage: %u\n",
+                results[i].undervoltage_count);
+
+        fprintf(fp, "Sensor faults: %u\n\n",
+                results[i].sensor_fault_count);
+    }
+
+    fprintf(fp,
+           "Integrity errors: %u\n",
+           integrity_errors);
+
+
+    fclose(fp);
+
+
+
+}

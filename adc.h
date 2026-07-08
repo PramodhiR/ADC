@@ -1,6 +1,6 @@
 #ifndef ADC_H
 #define ADC_H
-
+#include "adc.h"
 #include <stdint.h>
 
 
